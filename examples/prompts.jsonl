@@ -1,0 +1,2 @@
+{"id":"a","messages":[{"role":"user","content":"hello"}],"expected":"small:hello"}
+{"id":"b","messages":[{"role":"user","content":"give json"}]}

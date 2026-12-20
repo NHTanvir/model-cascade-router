@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "model-cascade-router"
+version = "0.1.0"
+description = "LLM model cascading in Python: try the cheap model first and escalate only when strict checks fail. Hard gates cannot be outvoted, no built-in models, deterministic traces."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+authors = [{ name = "NHTanvir" }]
+keywords = ["llm", "cascade", "router", "cost", "routing", "gates", "validation", "openai", "anthropic"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent", "Typing :: Typed"]
+
+[project.optional-dependencies]
+openai = ["openai>=3,<4"]
+anthropic = ["anthropic>=2,<3"]
+jsonschema = ["jsonschema>=4.26,<5"]
+
+[project.scripts]
+model-cascade = "model_cascade_router.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.7", "mypy==2.4.1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/model_cascade_router"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+preview = true
+explicit-preview-rules = true
+select = ["E", "F", "I", "UP", "B", "PLW1514"]
+ignore = ["E501"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
